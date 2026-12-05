@@ -1,20 +1,20 @@
-# acemarks.com
+# acemarks Telegram Mini App
 
-A Next.js project with Tailwind, made from https://acemarks.com/.
+A mobile-first Telegram Mini App entry point for the AceMarks storefront.
 
 ```
 npm install
 npm run dev
 ```
 
-Then open http://localhost:3411. `npm run check` compares every page with https://acemarks.com/ in Chrome at
-390, 1024 and 1440px (what differs goes in `.check/`); `npm run check:motion` compares one section's
-motion and hover and click states.
+Open http://localhost:3411. The entry page calls Telegram's Web App `ready` and
+`expand` methods when opened inside Telegram, adopts the Telegram theme colors,
+and links to the live storefront. Outside Telegram it remains usable as a
+regular mobile web page.
 
-- `app/`: the pages and the root layout; `app/globals.css` holds the site's base styles.
-- `components/`: the sections and repeated items.
-- `public/`: images, fonts and media.
-- `.livery-build/`: the original site for reference (its scripts, pages, files and measured motion). Nothing
-  in the project loads it; delete it when the project no longer needs it.
-- `TOUR.md`: how the site is built (layout, type, motion, the menu), with links into the files.
-- `AGENTS.md`: how to finish the project (for Claude Code and other coding agents).
+Set `NEXT_PUBLIC_STOREFRONT_URL` to override the default `https://acemarks.com`
+destination, then deploy this app to an HTTPS host. In Telegram, create or select
+a bot with [@BotFather](https://t.me/BotFather), configure its Mini App to use
+the deployed URL (or assign it as the bot's menu button). Telegram bot
+creation and deployment require the owner's Telegram credentials and hosting
+account; neither is included in this repository.
