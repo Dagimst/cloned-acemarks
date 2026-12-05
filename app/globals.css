@@ -1,15 +1,14 @@
 :root {
   color-scheme: light;
-  --paper: #f5f2ec;
-  --ink: #1d2925;
-  --muted: #747770;
-  --line: #dedbd3;
-  --accent: #bd6449;
-  --tg-bg: var(--paper);
-  --tg-text: var(--ink);
+  --paper: #ffffff;
+  --ink: #111111;
+  --muted: #686868;
+  --line: #e6e3db;
+  --accent: #856404;
+  --accent-bright: #d6ad24;
   font-family: Arial, Helvetica, sans-serif;
-  color: var(--tg-text);
-  background: var(--tg-bg);
+  color: var(--ink);
+  background: var(--paper);
 }
 
 * {
@@ -21,7 +20,7 @@ body {
   min-height: 100vh;
   min-height: 100dvh;
   margin: 0;
-  background: var(--tg-bg);
+  background: var(--paper);
 }
 
 a {
@@ -55,7 +54,7 @@ a {
   place-items: center;
   border-radius: 50%;
   background: var(--ink);
-  color: var(--paper);
+  color: var(--accent-bright);
   font-family: Georgia, "Times New Roman", serif;
   font-size: 19px;
 }
@@ -122,7 +121,8 @@ h1 em {
 }
 
 .shop-button:hover {
-  background: var(--accent);
+  background: var(--accent-bright);
+  color: var(--ink);
 }
 
 .shop-button span {

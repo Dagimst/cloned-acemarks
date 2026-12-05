@@ -8,9 +8,9 @@ const storefrontUrl =
 
 const links = [
   {
-    label: "Italian dress shoes",
+    label: "Clothing, shoes & jewelry",
     description: "Explore the collection",
-    href: `${storefrontUrl}/collections/italian-dress-shoes`,
+    href: `${storefrontUrl}/collections/all`,
   },
   {
     label: "Your cart",
@@ -32,10 +32,6 @@ declare global {
         expand: () => void;
         setHeaderColor: (color: string) => void;
         setBackgroundColor: (color: string) => void;
-        themeParams?: {
-          bg_color?: string;
-          text_color?: string;
-        };
       };
     };
   }
@@ -46,46 +42,37 @@ export default function Home() {
     const webApp = window.Telegram?.WebApp;
     if (!webApp) return;
 
-    const background = webApp.themeParams?.bg_color ?? "#f5f2ec";
     webApp.ready();
     webApp.expand();
-    webApp.setHeaderColor(background);
-    webApp.setBackgroundColor(background);
-
-    const theme = webApp.themeParams;
-    if (theme?.bg_color) {
-      document.documentElement.style.setProperty("--tg-bg", theme.bg_color);
-    }
-    if (theme?.text_color) {
-      document.documentElement.style.setProperty("--tg-text", theme.text_color);
-    }
+    webApp.setHeaderColor("#ffffff");
+    webApp.setBackgroundColor("#ffffff");
   }, []);
 
   return (
     <main className="shell">
       <header className="topline">
         <span className="brand-mark" aria-hidden="true">
-          A
+          T
         </span>
-        <span className="brand-name">acemarks</span>
-        <span className="topline-note">THE ART OF DRESSING WELL</span>
+        <span className="brand-name">Tomi Fashion</span>
+        <span className="topline-note">EVERYDAY LUXURY</span>
       </header>
 
       <section className="hero" aria-labelledby="welcome-heading">
-        <p className="eyebrow">WELCOME TO ACEMARKS</p>
+        <p className="eyebrow">WELCOME TO TOMI FASHION</p>
         <h1 id="welcome-heading">
-          Made for
+          Style for
           <br />
-          <em>the moments</em>
+          <em>every moment</em>
           <br />
-          that matter.
+          that matters.
         </h1>
         <p className="intro">
-          Discover considered essentials and Italian dress shoes, selected for
-          the way you move through the world.
+          Discover clothing, shoes and jewelry chosen to bring a touch of
+          luxury to every look.
         </p>
         <a className="shop-button" href={storefrontUrl}>
-          Explore the store <span aria-hidden="true">↗</span>
+          Shop the collection <span aria-hidden="true">↗</span>
         </a>
       </section>
 
@@ -105,8 +92,8 @@ export default function Home() {
       </section>
 
       <footer className="footer">
-        <span>ACEMARKS</span>
-        <span>MADE TO MAKE AN IMPRESSION</span>
+        <span>TOMI FASHION</span>
+        <span>A TOUCH OF LUXURY, EVERY DAY</span>
       </footer>
     </main>
   );
