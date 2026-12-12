@@ -1,0 +1,12 @@
+{
+  "$schema": "./node_modules/@tgcloud/cli/schema/tgcloud.json",
+  "static": {
+    "source": "out",
+    "redirects": [
+      { "from": "/cart", "to": "/cart/" },
+      { "from": "/search", "to": "/search/" },
+      { "from": "/policies/shipping-policy", "to": "/policies/shipping-policy/" },
+      { "from": "/collections/italian-dress-shoes", "to": "/collections/italian-dress-shoes/" }
+    ]
+  }
+}

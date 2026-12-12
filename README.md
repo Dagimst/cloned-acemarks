@@ -1,20 +1,31 @@
-# acemarks Telegram Mini App
+# acemarks.com
 
-A mobile-first Telegram Mini App entry point for the AceMarks storefront.
+A Next.js project with Tailwind, made from https://acemarks.com/.
 
 ```
 npm install
 npm run dev
 ```
 
-Open http://localhost:3411. The entry page calls Telegram's Web App `ready` and
-`expand` methods when opened inside Telegram, adopts the Telegram theme colors,
-and links to the live storefront. Outside Telegram it remains usable as a
-regular mobile web page.
+Then open http://localhost:3411. `npm run check` compares every page with https://acemarks.com/ in Chrome at
+390, 1024 and 1440px (what differs goes in `.check/`); `npm run check:motion` compares one section's
+motion and hover and click states.
 
-Set `NEXT_PUBLIC_STOREFRONT_URL` to override the default `https://acemarks.com`
-destination, then deploy this app to an HTTPS host. In Telegram, create or select
-a bot with [@BotFather](https://t.me/BotFather), configure its Mini App to use
-the deployed URL (or assign it as the bot's menu button). Telegram bot
-creation and deployment require the owner's Telegram credentials and hosting
-account; neither is included in this repository.
+## Telegram Mini App deployment
+
+The project exports static files to `out/` and deploys them with Telegram Serverless. To enable automatic
+deployment, add the Telegram Serverless CLI Access token as a repository Actions secret named
+`TGCLOUD_TOKEN` (`Settings` → `Secrets and variables` → `Actions`). The workflow deploys on pushes to
+`main` and can also be started from the repository's `Actions` tab. It prints the Mini App URL after a
+successful deployment; set that URL as the bot's Mini App URL in BotFather.
+
+This deploys the current static Next.js storefront. It does not add a Shopify backend or restore the
+original site's unfinished cart, filtering, and other JavaScript behavior.
+
+- `app/`: the five pages, each with its own layout and styles.
+- `components/`: the sections and repeated items.
+- `public/`: images, fonts and media.
+- `.livery-build/`: reference captures are excluded from this repository; motion comparison checks that
+  use them require the original source archive. Nothing in the deployed app loads them.
+- `TOUR.md`: how the site is built (layout, type, motion, the menu), with links into the files.
+- `AGENTS.md`: how to finish the project (for Claude Code and other coding agents).
