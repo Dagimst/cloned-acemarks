@@ -5,7 +5,7 @@ import TelegramMiniApp from "@/components/TelegramMiniApp";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Your Shopping Cart\n\n      \n\n      \n\n      \n       – Ace Marks",
+  title: "Your Bag – Ace Marks",
   description:
     "Shop the Ace Marks collection of handcrafted Italian leather dress shoes, sneakers, shoe accessories and more. Buy $600 luxury shoes for under $300 with our direct to consumer business model. Free shipping to all orders to the US.",
 };

@@ -5,7 +5,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Shop Italian Dress Shoes | Ace Marks",
-  description: "Shop current Ace Marks Italian dress shoes and available sizes.",
+  description: "Continue to Ace Marks to shop the current shoe collection.",
 };
 
 export const viewport: Viewport = {

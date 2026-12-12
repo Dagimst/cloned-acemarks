@@ -1,5 +1,10 @@
-import ShopifyStorefront from "@/components/storefront/ShopifyStorefront";
+import StoreRedirect from "@/components/storefront/StoreRedirect";
 
 export default function ShopPage() {
-  return <ShopifyStorefront view="catalog" />;
+  return (
+    <StoreRedirect
+      destination="https://www.acemarks.com/collections/italian-dress-shoes"
+      description="Opening the current Ace Marks shoe collection…"
+    />
+  );
 }

@@ -146,15 +146,7 @@ export default function Footer() {
           </div>
           <div className="small-12 medium-12 columns py-0 px-1 grow-0 shrink-0 basis-full min-w-0 max-w-full min-[768px]:py-0 min-[768px]:px-[15px]">
             <p className="max-[768px]:justify-center! max-[768px]:text-[length:14px]! m-0 text-[length:13px] opacity-[1] text-center">
-              {"© 2026 Ace Marks, All rights reserved. "}
-              <a
-                target="_blank"
-                rel="nofollow"
-                href={"https://www.shopify.com/?utm_campaign=poweredby&utm_medium=shopify&utm_source=onlinestore"}
-                className="text-[color:var(--color-footer-link,_#fff)] underline [text-underline-offset:2px] focus:text-[color:var(--color-footer-link-hover,_#fff)] hover:text-[color:var(--color-footer-link-hover,_#fff)]"
-              >
-                Powered by Shopify
-              </a>
+              © 2026 Ace Marks, All rights reserved.
             </p>
           </div>
         </div>

@@ -23,12 +23,6 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - name: Verify Shopify Storefront API token
-        run: test -n "$SHOPIFY_STOREFRONT_ACCESS_TOKEN"
-        env:
-          SHOPIFY_STOREFRONT_ACCESS_TOKEN: ${{ secrets.SHOPIFY_STOREFRONT_ACCESS_TOKEN }}
       - run: npm run deploy
         env:
           TGCLOUD_TOKEN: ${{ secrets.TGCLOUD_TOKEN }}
-          NEXT_PUBLIC_SHOPIFY_STOREFRONT_ACCESS_TOKEN: ${{ secrets.SHOPIFY_STOREFRONT_ACCESS_TOKEN }}
-          NEXT_PUBLIC_SHOPIFY_STORE_DOMAIN: acemarks.com
