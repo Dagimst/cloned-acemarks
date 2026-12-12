@@ -9,6 +9,12 @@ type Props = {
 
 export default function StoreRedirect({ destination, description }: Props) {
   useEffect(() => {
+    const webApp = window.Telegram?.WebApp;
+    if (webApp?.openLink) {
+      webApp.openLink(destination);
+      return;
+    }
+
     window.location.replace(destination);
   }, [destination]);
 
