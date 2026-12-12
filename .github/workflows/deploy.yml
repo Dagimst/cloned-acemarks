@@ -27,6 +27,11 @@ jobs:
         run: npx --no-install tgcloud fetch
         env:
           TGCLOUD_TOKEN: ${{ secrets.TGCLOUD_TOKEN }}
+      - name: Verify store access is configured
+        run: test -n "$STOREFRONT_ACCESS_TOKEN"
+        env:
+          STOREFRONT_ACCESS_TOKEN: ${{ secrets.ACEMARKS_STOREFRONT_ACCESS_TOKEN }}
       - run: npm run deploy
         env:
           TGCLOUD_TOKEN: ${{ secrets.TGCLOUD_TOKEN }}
+          NEXT_PUBLIC_STOREFRONT_ACCESS_TOKEN: ${{ secrets.ACEMARKS_STOREFRONT_ACCESS_TOKEN }}

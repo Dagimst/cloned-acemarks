@@ -13,14 +13,17 @@ motion and hover and click states.
 
 ## Shopping in the Telegram Mini App
 
-The Mini App keeps Ace Marks' existing shopping journey. Its shop, collection, search, bag, and shipping
-links open the matching live pages on acemarks.com, so customers use the current product details, size
-availability, cart, discounts, payment, and order flow. The Mini App does not keep a second catalog or cart.
+The Mini App loads live products, sizes, and availability, and keeps a bag in the app. Checkout uses the
+store's own checkout, so its current discounts, shipping, taxes, payments, and order handling remain in use.
 
 The project exports static files to `out/` and deploys them with Telegram Serverless. Automatic deployment
 uses the existing GitHub Actions secret `TGCLOUD_TOKEN`; the workflow runs on pushes to `main` and can also
 be started from the repository's `Actions` tab. After a successful deployment, set the printed Mini App URL
 as the bot's Mini App URL in BotFather.
+
+To connect live products and the bag, a store manager must create a public storefront access token with
+product-read and cart permissions, then add it under **Settings → Secrets and variables → Actions** as
+`ACEMARKS_STOREFRONT_ACCESS_TOKEN`. Do not paste the token into chat or use a private admin token.
 
 - `app/`: the five pages, each with its own layout and styles.
 - `components/`: the sections and repeated items.

@@ -5,6 +5,7 @@ import WlhSvgIcon from "@/components/icons/WlhSvgIcon";
 import PointerEventsNoneIcon2 from "@/components/icons/PointerEventsNoneIcon2";
 import SpinnerIcon from "@/components/icons/SpinnerIcon";
 import PointerEventsNoneIcon3 from "@/components/icons/PointerEventsNoneIcon3";
+import StorefrontCartCount from "@/components/storefront/StorefrontCartCount";
 
 export default function Header() {
   return (
@@ -68,7 +69,7 @@ export default function Header() {
               <div className="thb-secondary-item-icon relative">
                 <PointerEventsNoneIcon3 />
                 <span className="thb-item-count inline-flex items-center justify-center text-center text-[length:.625rem] font-[600] w-[19px] h-[19px] rounded-[50%] [background:var(--color-header-icons,_--color-accent)] text-[color:var(--color-header-bg,_#fff)] absolute -top-2 -right-3 [transition:all_.25s_cubic-bezier(.104,.204,.492,1)]">
-                  0
+                  <StorefrontCartCount />
                 </span>
               </div>
             </a>
