@@ -1,9 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
-const CART_QUANTITY_KEY = "acemarks-storefront-cart-quantity";
-const CART_UPDATED_EVENT = "acemarks-storefront-cart-updated";
+import { CART_QUANTITY_KEY, CART_UPDATED_EVENT } from "@/lib/storefront/bag";
 
 export default function StorefrontCartCount() {
   const [quantity, setQuantity] = useState(0);

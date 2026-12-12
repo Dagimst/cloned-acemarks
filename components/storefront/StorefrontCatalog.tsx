@@ -2,17 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import {
-  addCartLine,
-  fetchCart,
-  fetchCollectionProducts,
-  type StoreCart,
-  type StoreProduct,
-} from "@/lib/storefront/client";
-
-const CART_STORAGE_KEY = "acemarks-storefront-cart-id";
-const CART_QUANTITY_KEY = "acemarks-storefront-cart-quantity";
-const CART_UPDATED_EVENT = "acemarks-storefront-cart-updated";
+import { readBag, saveBag } from "@/lib/storefront/bag";
+import { parseStoreProducts, type BagItem, type StoreProduct } from "@/lib/storefront/types";
 
 type Props = {
   mode?: "shop" | "search";
@@ -36,51 +27,34 @@ function getErrorMessage(error: unknown, fallback: string) {
 
 export default function StorefrontCatalog({ mode = "shop" }: Props) {
   const [products, setProducts] = useState<StoreProduct[]>([]);
-  const [cart, setCart] = useState<StoreCart | null>(null);
+  const [bag, setBag] = useState<BagItem[]>([]);
   const [selectedVariants, setSelectedVariants] = useState<Record<string, string>>({});
   const [search, setSearch] = useState("");
   const [size, setSize] = useState("");
-  const [nextCursor, setNextCursor] = useState<string | null>(null);
-  const [hasNextPage, setHasNextPage] = useState(false);
   const [loading, setLoading] = useState(true);
-  const [cartLoading, setCartLoading] = useState(true);
-  const [loadingMore, setLoadingMore] = useState(false);
-  const [cartBusy, setCartBusy] = useState(false);
+  const [bagLoading, setBagLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
   useEffect(() => {
-    fetchCollectionProducts()
-      .then((result) => {
-        setProducts(result.products);
-        setNextCursor(result.nextCursor);
-        setHasNextPage(result.hasNextPage);
+    fetch("/storefront-products.json")
+      .then(async (response) => {
+        if (!response.ok) throw new Error("The current shoe catalog has not been synced yet.");
+        const catalog: unknown = await response.json();
+        setProducts(parseStoreProducts(catalog));
       })
       .catch((requestError: unknown) =>
         setError(getErrorMessage(requestError, "The shoe collection could not be loaded.")),
       )
       .finally(() => setLoading(false));
 
-    const savedCartId = window.localStorage.getItem(CART_STORAGE_KEY);
-    if (!savedCartId) {
-      setCartLoading(false);
-      return;
+    try {
+      setBag(readBag());
+    } catch (requestError: unknown) {
+      setError(getErrorMessage(requestError, "Your saved bag could not be loaded."));
+    } finally {
+      setBagLoading(false);
     }
-
-    fetchCart(savedCartId)
-      .then((savedCart) => {
-        if (!savedCart) {
-          window.localStorage.removeItem(CART_STORAGE_KEY);
-          window.localStorage.removeItem(CART_QUANTITY_KEY);
-          return;
-        }
-        setCart(savedCart);
-        window.localStorage.setItem(CART_QUANTITY_KEY, String(savedCart.totalQuantity));
-      })
-      .catch((requestError: unknown) =>
-        setError(getErrorMessage(requestError, "Your saved bag could not be loaded.")),
-      )
-      .finally(() => setCartLoading(false));
   }, []);
 
   const availableSizes = useMemo(() => {
@@ -110,37 +84,30 @@ export default function StorefrontCatalog({ mode = "shop" }: Props) {
     [products, search, size],
   );
 
-  async function addToBag(product: StoreProduct, variantId: string) {
-    setCartBusy(true);
+  function addToBag(product: StoreProduct, variantId: string) {
     setError(null);
     setNotice(null);
-    try {
-      const updatedCart = await addCartLine(cart?.id ?? null, variantId, 1);
-      setCart(updatedCart);
-      window.localStorage.setItem(CART_STORAGE_KEY, updatedCart.id);
-      window.localStorage.setItem(CART_QUANTITY_KEY, String(updatedCart.totalQuantity));
-      window.dispatchEvent(new Event(CART_UPDATED_EVENT));
-      setNotice(`${product.title} was added to your bag.`);
-    } catch (requestError: unknown) {
-      setError(getErrorMessage(requestError, `Could not add ${product.title} to your bag.`));
-    } finally {
-      setCartBusy(false);
+    const variant = product.variants.find((candidate) => candidate.id === variantId);
+    if (!variant || !variant.availableForSale) {
+      setError("That size is no longer available. Please choose another size.");
+      return;
     }
-  }
 
-  async function loadMore() {
-    if (!nextCursor || loadingMore) return;
-    setLoadingMore(true);
-    setError(null);
+    const existing = bag.find((item) => item.variantId === variantId);
+    const nextBag = existing
+      ? bag.map((item) =>
+          item.variantId === variantId ? { ...item, quantity: item.quantity + 1 } : item,
+        )
+      : [...bag, { variantId, quantity: 1, product, variant }];
+
+    setBag(nextBag);
     try {
-      const result = await fetchCollectionProducts(nextCursor);
-      setProducts((current) => [...current, ...result.products]);
-      setNextCursor(result.nextCursor);
-      setHasNextPage(result.hasNextPage);
-    } catch (requestError: unknown) {
-      setError(getErrorMessage(requestError, "More shoes could not be loaded."));
-    } finally {
-      setLoadingMore(false);
+      saveBag(nextBag);
+      setNotice(`${product.title} was added to your bag.`);
+    } catch (storageError: unknown) {
+      setError(
+        getErrorMessage(storageError, "The item was added, but your bag could not be saved on this device."),
+      );
     }
   }
 
@@ -157,7 +124,7 @@ export default function StorefrontCatalog({ mode = "shop" }: Props) {
             </h2>
           </div>
           <Link className="text-[13px] underline underline-offset-4" href="/cart">
-            Your bag{cart?.totalQuantity ? ` (${cart.totalQuantity})` : ""}
+            Your bag{bag.length ? ` (${bag.reduce((total, item) => total + item.quantity, 0)})` : ""}
           </Link>
         </div>
 
@@ -261,10 +228,10 @@ export default function StorefrontCatalog({ mode = "shop" }: Props) {
                   <button
                     className="mt-2 min-h-11 w-full bg-[color:var(--color-accent,#1c1c1c)] px-3 text-[12px] font-[600] uppercase tracking-[.05em] text-white disabled:opacity-50"
                     type="button"
-                    disabled={!selectedVariant || cartBusy || cartLoading}
+                    disabled={!selectedVariant || bagLoading}
                     onClick={() => selectedVariant && addToBag(product, selectedVariant.id)}
                   >
-                    {cartBusy ? "Adding…" : "Add to bag"}
+                    Add to bag
                   </button>
                 </article>
               );
@@ -272,16 +239,6 @@ export default function StorefrontCatalog({ mode = "shop" }: Props) {
           </div>
         )}
 
-        {hasNextPage && (
-          <button
-            className="mx-auto my-8 block min-h-11 border border-[color:var(--color-border,#dedede)] px-6 text-[12px] font-[600] uppercase"
-            type="button"
-            disabled={loadingMore}
-            onClick={loadMore}
-          >
-            {loadingMore ? "Loading…" : "Load more shoes"}
-          </button>
-        )}
       </div>
     </section>
   );
