@@ -16,7 +16,7 @@ export default function Small12() {
           />
         </button>
         <ThbWidgetMenu
-          link="/collections/italian-dress-shoes"
+          link="/shop"
           title="Italian Dress Shoes"
           label="Italian Dress Shoes"
           link2="https://www.acemarks.com/collections/dress-sneakers"

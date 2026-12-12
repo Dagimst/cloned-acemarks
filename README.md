@@ -22,6 +22,25 @@ successful deployment; set that URL as the bot's Mini App URL in BotFather.
 This deploys the current static Next.js storefront. It does not add a Shopify backend or restore the
 original site's unfinished cart, filtering, and other JavaScript behavior.
 
+### Connect live Shopify products and checkout
+
+The `/shop` page reads live products and available variants from the `italian-dress-shoes` Shopify
+collection. The bag uses Shopify's Cart API and sends customers to Shopify's hosted checkout for payment.
+To connect it:
+
+1. In Shopify Admin, open the **Headless** sales channel and create a storefront with Storefront API
+   access. Create a **public** Storefront API access token with product and cart access.
+2. In this GitHub repository, open **Settings → Secrets and variables → Actions → New repository secret**.
+   Name the secret `SHOPIFY_STOREFRONT_ACCESS_TOKEN` and paste the public Storefront API token there.
+3. Rerun the **Deploy Telegram Mini App** workflow from the Actions tab. The deployment builds the app with
+   the token and uploads it to Telegram Serverless.
+
+The token is a public storefront token: Shopify requires it in browser requests, so it will be visible in
+the app's downloaded JavaScript. Never use a private Storefront token or Admin API token here. The app
+doesn't receive or store card details; Shopify handles payment, tax, shipping, and order completion at its
+hosted checkout. A local `.env.local` can set
+`NEXT_PUBLIC_SHOPIFY_STOREFRONT_ACCESS_TOKEN` for development and is ignored by Git.
+
 - `app/`: the five pages, each with its own layout and styles.
 - `components/`: the sections and repeated items.
 - `public/`: images, fonts and media.
