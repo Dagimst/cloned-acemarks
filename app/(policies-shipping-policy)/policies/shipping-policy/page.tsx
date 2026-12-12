@@ -4,7 +4,7 @@ export default function ShippingPolicyPage() {
   return (
     <StoreRedirect
       destination="https://www.acemarks.com/policies/shipping-policy"
-      description="Tap below to open the current Ace Marks shipping information."
+      description="Opening the current Ace Marks shipping information…"
     />
   );
 }

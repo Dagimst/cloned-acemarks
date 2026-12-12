@@ -6,7 +6,6 @@ type TelegramWebApp = {
   ready(): void;
   expand(): void;
   setHeaderColor(color: "bg_color" | "secondary_bg_color"): void;
-  openLink?(url: string): void;
 };
 
 declare global {
