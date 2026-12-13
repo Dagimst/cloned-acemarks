@@ -1,4 +1,5 @@
 import GraphicIcon6 from "@/components/policies-shipping-policy/icons/GraphicIcon6";
+import LanguageSelector from "@/components/interactions/LanguageSelector";
 
 export default function FooterLocalizationSection() {
   return (
@@ -14,26 +15,7 @@ export default function FooterLocalizationSection() {
       <input type="hidden" name="utf8" defaultValue="✓" />
       <input type="hidden" name="_method" defaultValue="put" />
       <input type="hidden" name="return_to" defaultValue="/policies/shipping-policy" />
-      <div className="select ml-0 relative mb-0 mt-0 mr-[15px]">
-        <label
-          htmlFor="thb-language-code-FooterLocalization"
-          className="footer_locale_code max-[768px]:relative! max-[768px]:top-0! absolute left-0 top-[-25px] text-[color:#fff]"
-        >
-          Language:
-        </label>
-        <select
-          id="thb-language-code-FooterLocalization"
-          name="locale_code"
-          className="thb-language-code resize-select overflow-hidden m-0 [background:none] [border:1px_solid_rgba(var(--color-footer-border-rgb,_#fff),.4)] pt-3 pr-7.5 pb-3 pl-[17px] h-auto text-[length:.75rem] leading-[1] w-25 [text-overflow:ellipsis] [transition-property:color] text-[color:inherit] [background-repeat:no-repeat] [background-position:right_10px_center] [background-size:12px_10px]"
-        >
-          <option value="en" className="text-[color:#000]">
-            English
-          </option>
-        </select>
-        <div className="select-arrow hidden absolute top-[50%] right-3 mt-[-3.5px] pointer-events-none leading-[0] max-[768px]:top-[60%]! max-[768px]:right-[35px]! max-[768px]:mt-0!">
-          <GraphicIcon6 />
-        </div>
-      </div>
+      <LanguageSelector />
       <div className="select ml-0 relative mb-0 mt-0 mr-[15px]">
         <label
           htmlFor="thb-currency-code-FooterLocalization"

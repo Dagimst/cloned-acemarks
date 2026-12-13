@@ -23,6 +23,11 @@ uses the existing GitHub Actions secret `TGCLOUD_TOKEN`; the workflow runs on pu
 be started from the repository's `Actions` tab. After a successful deployment, set the printed Mini App URL
 as the bot's Mini App URL in BotFather.
 
+## Languages
+
+The footer language selector switches the site between English and Amharic. The choice is saved in the
+visitor's browser and applies across the site's pages; official product names and brand names remain as sold.
+
 - `app/`: the five pages, each with its own layout and styles.
 - `components/`: the sections and repeated items.
 - `public/`: images, fonts and media.

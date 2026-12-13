@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { Viewport } from "next";
 import Script from "next/script";
 import TelegramMiniApp from "@/components/TelegramMiniApp";
+import SiteLanguage from "@/components/interactions/SiteLanguage";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className=" animations-true button-uppercase-true navigation-uppercase-true product-title-uppercase-true template-cart template-cart  ">
         <Script src="https://telegram.org/js/telegram-web-app.js?59" strategy="beforeInteractive" />
         <TelegramMiniApp />
+        <SiteLanguage />
         {children}
       </body>
     </html>
