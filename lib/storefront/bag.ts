@@ -54,5 +54,7 @@ export function createCheckoutUrl(items: BagItem[]) {
       return `${variantId}:${quantity}`;
     })
     .join(",");
-  return `https://www.acemarks.com/cart/${itemsPath}`;
+  const checkoutUrl = new URL(`https://www.acemarks.com/cart/${itemsPath}`);
+  checkoutUrl.searchParams.set("storefront", "true");
+  return checkoutUrl.toString();
 }
