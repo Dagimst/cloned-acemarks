@@ -9,7 +9,7 @@ export default function ThbFullMenu() {
         data-item-title="All Shoes"
       >
         <a
-          href="/collections/italian-dress-shoes"
+          href="/shop"
           title="All Shoes"
           className={
             'my-2.5 mx-0 text-[color:var(--color-header-links,_--color-accent)] relative text-[length:calc(var(--font-navigation-scale,_1)_*_15px)] uppercase font-[500] pr-[15px] after:content-[""] after:block after:top-full after:left-0 after:w-full after:[will-change:transform] after:h-[1px] after:[transform:scaleX(0)] after:[transform-origin:left_center] after:[background:var(--color-header-links-hover,_--color-accent)] after:[transition:all_.25s_cubic-bezier(.104,.204,.492,1)] hover:text-[color:var(--color-header-links-hover,_--color-accent2)] focus:text-[color:var(--color-header-links-hover,_--color-accent2)] hover:after:[transform:scale(1)] focus:after:[transform:scale(1)]'
@@ -28,7 +28,7 @@ export default function ThbFullMenu() {
           >
             <li className="" role="none">
               <a
-                href="/collections/italian-dress-shoes"
+                href="/shop"
                 title="Shoes"
                 className={
                   'mega-menu-columns__heading py-[5px] px-0 text-[color:var(--color-header-links,_--color-accent)] relative text-[length:calc(var(--font-navigation-scale,_1)_*_12px)] uppercase inline-block font-[600] tracking-[.1em] mb-2.5 after:content-[""] after:absolute after:top-full after:left-0 after:w-full after:[will-change:transform] after:h-[1px] after:[transform:scaleX(0)] after:[transform-origin:left_center] after:[background:var(--color-header-links-hover,_--color-accent)] after:[transition:all_.25s_cubic-bezier(.104,.204,.492,1)] hover:text-[color:var(--color-header-links-hover,_--color-accent2)] focus:text-[color:var(--color-header-links-hover,_--color-accent2)] hover:after:[transform:scale(1)] focus:after:[transform:scale(1)]'
@@ -150,7 +150,7 @@ export default function ThbFullMenu() {
             </li>
             <li className="" role="none">
               <a
-                href="/collections/italian-dress-shoes"
+                href="/shop"
                 title="All Shoes"
                 className={
                   'mega-menu-columns__heading py-[5px] px-0 text-[color:var(--color-header-links,_--color-accent)] relative text-[length:calc(var(--font-navigation-scale,_1)_*_12px)] uppercase inline-block font-[600] tracking-[.1em] mb-2.5 after:content-[""] after:absolute after:top-full after:left-0 after:w-full after:[will-change:transform] after:h-[1px] after:[transform:scaleX(0)] after:[transform-origin:left_center] after:[background:var(--color-header-links-hover,_--color-accent)] after:[transition:all_.25s_cubic-bezier(.104,.204,.492,1)] hover:text-[color:var(--color-header-links-hover,_--color-accent2)] focus:text-[color:var(--color-header-links-hover,_--color-accent2)] hover:after:[transform:scale(1)] focus:after:[transform:scale(1)]'

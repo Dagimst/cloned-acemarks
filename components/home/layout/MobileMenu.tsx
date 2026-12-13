@@ -36,7 +36,7 @@ export default function MobileMenu() {
                       <MobileMenuItem
                         text="Featured"
                         label="Featured "
-                        link="/collections/italian-dress-shoes"
+                        link="/shop"
                         title="Shop All"
                         label2="Shop All"
                         link2="#"

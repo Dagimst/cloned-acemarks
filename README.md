@@ -11,16 +11,22 @@ Then open http://localhost:3411. `npm run check` compares every page with https:
 390, 1024 and 1440px (what differs goes in `.check/`); `npm run check:motion` compares one section's
 motion and hover and click states.
 
-## Telegram Mini App deployment
+## Shopping in the Telegram Mini App
 
-The project exports static files to `out/` and deploys them with Telegram Serverless. To enable automatic
-deployment, add the Telegram Serverless CLI Access token as a repository Actions secret named
-`TGCLOUD_TOKEN` (`Settings` → `Secrets and variables` → `Actions`). The workflow deploys on pushes to
-`main` and can also be started from the repository's `Actions` tab. It prints the Mini App URL after a
-successful deployment; set that URL as the bot's Mini App URL in BotFather.
+The Mini App syncs public product, size, price, and availability data from the Ace Marks shoe collection
+when deploying, and keeps the selected items in an in-app bag. Checkout opens the store's own cart with the
+selected variants and quantities, so its current discounts, shipping, taxes, payments, and order handling
+remain in use. No store-admin credential is required.
 
-This deploys the current static Next.js storefront. It does not add a Shopify backend or restore the
-original site's unfinished cart, filtering, and other JavaScript behavior.
+The project exports static files to `out/` and deploys them with Telegram Serverless. Automatic deployment
+uses the existing GitHub Actions secret `TGCLOUD_TOKEN`; the workflow runs on pushes to `main` and can also
+be started from the repository's `Actions` tab. After a successful deployment, set the printed Mini App URL
+as the bot's Mini App URL in BotFather.
+
+## Languages
+
+The footer language selector switches the site between English and Amharic. The choice is saved in the
+visitor's browser and applies across the site's pages; official product names and brand names remain as sold.
 
 - `app/`: the five pages, each with its own layout and styles.
 - `components/`: the sections and repeated items.

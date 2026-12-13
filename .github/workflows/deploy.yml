@@ -23,6 +23,12 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Sync public shoe catalog
+        run: npm run storefront:sync
+      - name: Fetch current cloud state
+        run: npx --no-install tgcloud fetch
+        env:
+          TGCLOUD_TOKEN: ${{ secrets.TGCLOUD_TOKEN }}
       - run: npm run deploy
         env:
           TGCLOUD_TOKEN: ${{ secrets.TGCLOUD_TOKEN }}

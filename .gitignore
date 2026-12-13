@@ -6,3 +6,5 @@ next-env.d.ts
 .livery-build/
 .tgcloud/
 out/
+.env*
+!.env.example
